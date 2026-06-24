@@ -1,0 +1,56 @@
+# === Dependencias ===
+node_modules/
+.pnpm-store/
+
+# === Variables de entorno ===
+.env
+.env.local
+.env.*.local
+
+# === Builds / compilados ===
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# === NestJS ===
+/dist
+
+# === React (Vite/CRA) ===
+.vite/
+
+# === Logs ===
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# === Sistema operativo ===
+.DS_Store
+Thumbs.db
+
+# === Editores / IDEs ===
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# === Testing / coverage ===
+coverage/
+*.lcov
+
+# === Docker ===
+# (el .env ya está arriba, pero por si tienes overrides locales)
+docker-compose.override.yml
+
+# === Cache varios ===
+.cache/
+.eslintcache
+.turbo/
+
+# === Archivos temporales ===
+*.tmp
+*.bak
