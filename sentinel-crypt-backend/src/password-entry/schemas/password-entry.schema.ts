@@ -17,28 +17,35 @@ export class PasswordEntry extends Document {
   userId: Types.ObjectId;
 
   @Prop({ required: true })
-  titulo: string;
+  title: string;
 
   @Prop({ required: true })
-  usuario: string;
+  username: string;
 
   @Prop({ required: true })
   passwordEncrypted: string;
 
   @Prop({ required: true })
-  iv: string;
+  passwordIv: string;
 
   @Prop()
-  descripcion: string;
+  description: string;
 
   @Prop()
-  etiqueta: string;
+  tag: string;
 
+  //Datos extra no sensibles
   @Prop({ type: Object, default: {} })
   extraData: Record<string, any>;
 
+  //Datos extra sensibles
   @Prop({ type: ExtraEncryptedData })
   extraEncryptedData: ExtraEncryptedData;
+
+  //Fecha de creacion y de actualizacion
+  createdAt: Date;
+  updatedAt: Date;
 }
 
 export const PasswordEntrySchema = SchemaFactory.createForClass(PasswordEntry);
+
