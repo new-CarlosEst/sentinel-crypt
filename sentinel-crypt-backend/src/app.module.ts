@@ -6,6 +6,10 @@ import { AppService } from './app.service';
 import { UsersModule } from './users/users.module';
 import { ValidationPipe } from '@nestjs/common';
 import { PasswordEntryModule } from './password-entry/password-entry.module';
+import { AuthModule } from './auth/auth.module';
+import { APP_INTERCEPTOR, APP_FILTER } from '@nestjs/core';
+import { TransformInterceptor } from './common/interceptors/transform.interceptor';
+import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 
 @Module({
   imports: [
@@ -21,6 +25,7 @@ import { PasswordEntryModule } from './password-entry/password-entry.module';
     }),
     UsersModule,
     PasswordEntryModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [
@@ -40,6 +45,14 @@ import { PasswordEntryModule } from './password-entry/password-entry.module';
           });
         }
       }),
+    },
+    {
+      provide: APP_INTERCEPTOR,
+      useClass: TransformInterceptor,
+    },
+    {
+      provide: APP_FILTER,
+      useClass: HttpExceptionFilter,
     },
   ],
 })

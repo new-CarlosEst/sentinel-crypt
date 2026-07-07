@@ -62,7 +62,7 @@ export class UsersService {
      * @param createUserDto Dto para verificar los datos de registro
      * @returns Usuario registrado sin la contraseña 
      */
-    async registerNewUser(createUserDto: CreateUserDto): Promise<any> {
+    async registerNewUser(createUserDto: any): Promise<any> {
 
         //Verifico si ya existe el usuario ya sea por email o por username
         const userByEmail = await this.findUserByEmail(createUserDto.email);

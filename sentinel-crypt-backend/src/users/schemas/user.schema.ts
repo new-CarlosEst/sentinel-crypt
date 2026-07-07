@@ -24,7 +24,7 @@ export class User extends Document {
   @Prop({ required: true })
   passwordHash: string;
 
-  @Prop({ enum: UserRole, default: UserRole.USER, required: true })
+  @Prop({ enum: UserRole, default: "user", required: true }) //Hago que por defecto te registre como "usuario"
   role: UserRole;
 
   //Fecha de creacion y de actualizacion
